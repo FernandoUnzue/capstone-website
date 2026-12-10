@@ -1,0 +1,270 @@
+---
+import { t } from '../i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const INTERESTS = ['Proyecto a medida', 'Enerflux', 'FidelyFlux', 'Otro'];
+
+const TEXT = {
+  es: {
+    kick: 'Contacto',
+    h2: 'Trabajemos juntos.',
+    lead: 'Contanos qué querés resolver. Te respondemos en menos de 24 horas.',
+    phone: 'Teléfono',
+    spain: 'España',
+    interests: INTERESTS,
+    name: 'Nombre',
+    email: 'Email',
+    company: 'Empresa',
+    interested: 'Me interesa',
+    message: 'Mensaje',
+    errName: 'Ingresá tu nombre.',
+    errEmail: 'Ingresá un email válido.',
+    errMsg: 'Contanos un poco más (mínimo 10 caracteres).',
+    send: 'Enviar mensaje →',
+    sending: 'Enviando…',
+    sent: '¡Gracias! Te respondemos en menos de 24 h',
+    sentMsg: 'Recibimos tu mensaje. Te escribimos a la brevedad.',
+    fail: 'No pudimos enviar el mensaje.',
+    retry: 'Probá de nuevo o escribinos a',
+  },
+  en: {
+    kick: 'Contact',
+    h2: "Let's work together.",
+    lead: "Tell us what you want to solve. We'll get back to you within 24 hours.",
+    phone: 'Phone',
+    spain: 'Spain',
+    interests: ['Custom project', 'Enerflux', 'FidelyFlux', 'Other'],
+    name: 'Name',
+    email: 'Email',
+    company: 'Company',
+    interested: "I'm interested in",
+    message: 'Message',
+    errName: 'Please enter your name.',
+    errEmail: 'Please enter a valid email.',
+    errMsg: 'Tell us a bit more (at least 10 characters).',
+    send: 'Send message →',
+    sending: 'Sending…',
+    sent: 'Thanks! We will get back to you within 24 hours',
+    sentMsg: 'We received your message and will be in touch shortly.',
+    fail: "We couldn't send your message.",
+    retry: 'Please try again or email us at',
+  },
+};
+
+const txt = t(TEXT, lang);
+const LABEL = 'display: flex; flex-direction: column; gap: 10px; font-size: 10px; color: #A7B3B1';
+const FIELD = 'font: 400 17px Rubik, sans-serif; color: #FFFFFF; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding: 10px 0; min-height: 44px; text-transform: none; letter-spacing: normal';
+---
+<section id="contacto" style="background: #33CC99; color: #081C15; padding: 140px 0; position: relative; overflow: hidden">
+  <img loading="lazy" decoding="async" class="iso-spin" src="/assets/img/img-255b4177.png" alt="" aria-hidden="true" style="position: absolute; right: -180px; bottom: -220px; width: 700px; height: 700px; opacity: 0.1" />
+  <div class="wrap" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; align-items: center" id="contact-grid">
+    <div style="display: flex; flex-direction: column; gap: 28px; align-items: flex-start">
+      <div class="mono kick kick-dark reveal" style="color: #081C15">{txt.kick}</div>
+      <h2 class="disp reveal-clip h-l" style="font-size: 80px; font-weight: 600; color: #081C15; line-height: 0.98">{txt.h2}</h2>
+      <p class="reveal" style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 460px; color: #0F5141">{txt.lead}</p>
+      <div class="reveal" style="display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 18px; column-gap: 20px; align-items: baseline; width: 100%; max-width: 520px; padding-top: 18px; border-top: 1px solid rgba(8,28,21,0.2)">
+        <span class="mono" style="font-size: 11px; color: #0F5141">Email</span>
+        <a href="mailto:hi@capstoneside.com" class="disp" style="font-size: 26px; font-weight: 600; text-decoration: none; color: #081C15">hi@capstoneside.com</a>
+        <span class="mono" style="font-size: 11px; color: #0F5141">{txt.phone}</span>
+        <a href="tel:+5492235953896" class="disp" style="font-size: 26px; font-weight: 600; text-decoration: none; color: #081C15">+54 9 223 595 3896</a>
+        <span class="mono" style="font-size: 11px; color: #0F5141">Argentina</span>
+        <span class="disp" style="font-size: 20px; font-weight: 600; color: #081C15; line-height: 1.35">Bernardo de Irigoyen 3918, Playa Grande<br />B7600 Mar del Plata, Buenos Aires</span>
+        <span class="mono" style="font-size: 11px; color: #0F5141">{txt.spain}</span>
+        <span class="disp" style="font-size: 20px; font-weight: 600; color: #081C15; line-height: 1.35">Calle de Manzanares 4, Arganzuela<br />28005 Madrid</span>
+      </div>
+    </div>
+
+    <form
+      id="capstone-contact-form"
+      class="reveal"
+      novalidate
+      aria-describedby="form-status"
+      data-lang={lang}
+      data-interests={JSON.stringify(INTERESTS)}
+      data-err-name={txt.errName}
+      data-err-email={txt.errEmail}
+      data-err-msg={txt.errMsg}
+      data-send={txt.send}
+      data-sending={txt.sending}
+      data-sent={txt.sent}
+      data-sent-msg={txt.sentMsg}
+      data-fail={txt.fail}
+      data-retry={txt.retry}
+      style="background: #081C15; color: #FFFFFF; border-radius: 0 48px 48px 48px; padding: 44px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 40px 80px rgba(8,28,21,0.35)"
+    >
+      <div class="g2" style="gap: 20px">
+        <label class="mono" style={LABEL}>
+          {txt.name}
+          <input type="text" name="name" autocomplete="name" required style={FIELD} />
+          <span id="err-name" class="form-msg form-err" hidden></span>
+        </label>
+        <label class="mono" style={LABEL}>
+          {txt.email}
+          <input type="email" name="email" autocomplete="email" required style={FIELD} />
+          <span id="err-email" class="form-msg form-err" hidden></span>
+        </label>
+      </div>
+      <label class="hp" aria-hidden="true">
+        {txt.company}
+        <input type="text" name="company" tabindex="-1" autocomplete="off" />
+      </label>
+      <fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+        <legend class="mono" style="font-size: 10px; color: #A7B3B1; padding: 0; margin-bottom: 12px">{txt.interested}</legend>
+        <div id="contact-interests" style="display: flex; flex-wrap: wrap; gap: 8px">
+          {txt.interests.map((l, i) => (
+            <button
+              type="button"
+              data-interest={i}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              style={`font:500 14px Rubik,sans-serif;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;transition:background 200ms,color 200ms;${i === 0 ? 'background:#33CC99;color:#081C15;border:1px solid #33CC99' : 'background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,0.3)'}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <label class="mono" style={LABEL}>
+        {txt.message}
+        <textarea name="message" rows="3" required style="font: 400 17px Rubik, sans-serif; color: #FFFFFF; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding: 10px 0; resize: vertical; text-transform: none; letter-spacing: normal"></textarea>
+        <span id="err-message" class="form-msg form-err" hidden></span>
+      </label>
+      <button
+        type="submit"
+        id="contact-submit"
+        class="btn btn-g"
+        style="font: 600 17px Rubik, sans-serif; background: #33CC99; color: #081C15; border: none; border-radius: 999px; padding: 18px; min-height: 52px; cursor: pointer; margin-top: 6px"
+      >
+        {txt.send}
+      </button>
+      <div id="form-status" role="status" aria-live="polite" class="form-msg" hidden></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('capstone-contact-form') as HTMLFormElement | null;
+  if (form) {
+    const interests = JSON.parse(form.dataset.interests || '[]') as string[];
+    const lang = form.dataset.lang || 'es';
+    const pills = Array.from(form.querySelectorAll('[data-interest]')) as HTMLButtonElement[];
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('form-status') as HTMLElement | null;
+    const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+    const emailInput = form.elements.namedItem('email') as HTMLInputElement;
+    const companyInput = form.elements.namedItem('company') as HTMLInputElement;
+    const messageInput = form.elements.namedItem('message') as HTMLTextAreaElement;
+    const errName = document.getElementById('err-name') as HTMLElement;
+    const errEmail = document.getElementById('err-email') as HTMLElement;
+    const errMessage = document.getElementById('err-message') as HTMLElement;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    let selectedInterest = 0;
+
+    pills.forEach((pill, i) => {
+      pill.addEventListener('click', () => {
+        selectedInterest = i;
+        pills.forEach((p, idx) => {
+          const on = idx === i;
+          p.setAttribute('aria-pressed', String(on));
+          p.style.background = on ? '#33CC99' : 'transparent';
+          p.style.color = on ? '#081C15' : '#FFFFFF';
+          p.style.borderColor = on ? '#33CC99' : 'rgba(255,255,255,0.3)';
+        });
+      });
+    });
+
+    const setFieldError = (input: HTMLInputElement | HTMLTextAreaElement, errEl: HTMLElement, msg: string) => {
+      if (msg) {
+        input.setAttribute('aria-invalid', 'true');
+        input.style.borderBottomColor = '#FF8A78';
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.style.borderBottomColor = 'rgba(255,255,255,0.3)';
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    };
+
+    nameInput.addEventListener('input', () => setFieldError(nameInput, errName, ''));
+    emailInput.addEventListener('input', () => setFieldError(emailInput, errEmail, ''));
+    messageInput.addEventListener('input', () => setFieldError(messageInput, errMessage, ''));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let hasError = false;
+
+      if (nameInput.value.trim().length < 2) {
+        setFieldError(nameInput, errName, form.dataset.errName || '');
+        hasError = true;
+      }
+      if (!EMAIL_RE.test(emailInput.value.trim())) {
+        setFieldError(emailInput, errEmail, form.dataset.errEmail || '');
+        hasError = true;
+      }
+      if (messageInput.value.trim().length < 10) {
+        setFieldError(messageInput, errMessage, form.dataset.errMsg || '');
+        hasError = true;
+      }
+
+      if (hasError) {
+        (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.sending || 'Sending…';
+      }
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: nameInput.value,
+            email: emailInput.value,
+            company: companyInput.value,
+            message: messageInput.value,
+            interest: interests[selectedInterest] || 'Otro',
+            lang,
+            page: window.location.href,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(lang === 'es' && data.error ? data.error : form.dataset.fail || 'Error');
+        }
+        if (submitBtn) {
+          submitBtn.textContent = form.dataset.sent || 'Sent';
+        }
+        if (statusEl) {
+          statusEl.style.color = '#33CC99';
+          statusEl.textContent = form.dataset.sentMsg || '';
+          statusEl.hidden = false;
+        }
+        form.reset();
+      } catch (err: any) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = form.dataset.send || 'Send';
+        }
+        if (statusEl) {
+          statusEl.style.color = '#FFB4A8';
+          const msg = lang === 'es' && err?.message ? err.message : form.dataset.fail || '';
+          statusEl.innerHTML = `${msg} ${form.dataset.retry || ''} <a href="mailto:hi@capstoneside.com" style="color: #FFFFFF; text-decoration: underline">hi@capstoneside.com</a>`;
+          statusEl.hidden = false;
+        }
+      }
+    });
+  }
+</script>

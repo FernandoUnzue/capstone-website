@@ -1,0 +1,190 @@
+---
+import { anchor, t } from '../i18n.js';
+import { pathIn } from '../seo.js';
+
+interface Props {
+  lang: 'es' | 'en';
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+
+const TEXT = {
+  es: {
+    nav: [
+      ['Qué hacemos', 'que-hacemos'],
+      ['Productos', 'productos'],
+      ['Videos', 'videos'],
+      ['Casos', 'casos'],
+      ['Equipo', 'equipo'],
+      ['Contacto', 'contacto'],
+    ],
+    main: 'Principal',
+    mobile: 'Menú móvil',
+    open: 'Abrir menú',
+    close: 'Cerrar menú',
+    lang: 'Idioma',
+    cta: 'Hablemos',
+    enerflux: 'Calidad de red, interrupciones y reportes regulatorios.',
+    goSite: 'Ir al sitio ↗',
+    fidelyflux: 'Gestioná la fidelización: tickets, puntos y premios en un solo lugar.',
+    other: 'English version',
+  },
+  en: {
+    nav: [
+      ['What we do', 'que-hacemos'],
+      ['Products', 'productos'],
+      ['Videos', 'videos'],
+      ['Cases', 'casos'],
+      ['Team', 'equipo'],
+      ['Contact', 'contacto'],
+    ],
+    main: 'Main',
+    mobile: 'Mobile menu',
+    open: 'Open menu',
+    close: 'Close menu',
+    lang: 'Language',
+    cta: "Let's talk",
+    enerflux: 'Grid quality, outages and regulatory reporting.',
+    goSite: 'Visit site ↗',
+    fidelyflux: 'Manage loyalty: receipts, points and rewards in one place.',
+    other: 'Versión en español',
+  },
+};
+
+const txt = t(TEXT, lang);
+const other = lang === 'es' ? 'en' : 'es';
+const [whatWeDo, products, ...rest] = txt.nav;
+---
+<header
+  class="hdr"
+  style="position: sticky; top: 0; z-index: 40; background: rgba(8,28,21,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08)"
+>
+  <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px">
+    <a href={anchor(lang, 'top')} style="display: flex; align-items: center">
+      <img src="/assets/img/capstone.png" alt="Capstone" class="logo-h" style="height: 32px; width: auto" />
+    </a>
+    <nav class="navlinks" aria-label={txt.main} style="font-size: 14px; height: 100%; gap: 26px">
+      <a href={anchor(lang, whatWeDo[1])} class="nl" style="text-decoration: none; color: #FFFFFF">{whatWeDo[0]}</a>
+      <div class="has-mega" style="position: relative; height: 100%; display: flex; align-items: center">
+        <a href={anchor(lang, products[1])} class="nl" style="text-decoration: none; color: #FFFFFF; display: flex; align-items: center; gap: 6px">
+          {products[0]}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </a>
+        <div
+          class="mega"
+          style="width: 600px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 30px 70px rgba(0,0,0,0.35); padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"
+        >
+          <a
+            href="https://www.enerflux.com.ar"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; padding: 22px; border-radius: 14px; background: #FFF4E8; display: flex; flex-direction: column; gap: 12px; color: #081C15"
+          >
+            <img src="/assets/img/enerflux.png" alt="Enerflux" style="height: 26px; width: auto; align-self: flex-start" />
+            <span style="font-size: 14px; line-height: 1.45; color: #3D4847">{txt.enerflux}</span>
+            <span class="mono" style="font-size: 11px; color: #8A4B00">{txt.goSite}</span>
+          </a>
+          <a
+            href="https://www.fidelyflux.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="text-decoration: none; padding: 22px; border-radius: 14px; background: #FBF4E6; display: flex; flex-direction: column; gap: 12px; color: #081C15"
+          >
+            <img src="/assets/img/fidelyflux-color.svg" alt="FidelyFlux" style="height: 34px; width: auto; align-self: flex-start" />
+            <span style="font-size: 14px; line-height: 1.45; color: #3D4847">{txt.fidelyflux}</span>
+            <span class="mono" style="font-size: 11px; color: #8A5A10">{txt.goSite}</span>
+          </a>
+        </div>
+      </div>
+      {rest.map(([label, id]) => (
+        <a href={anchor(lang, id)} class="nl" style="text-decoration: none; color: #FFFFFF">{label}</a>
+      ))}
+    </nav>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span class="lang-sw" role="group" aria-label={txt.lang}>
+        {['es', 'en'].map((l) =>
+          l === lang ? (
+            <span class="lang-on" aria-current="true">{l.toUpperCase()}</span>
+          ) : (
+            <a href={pathIn(path, other)} hreflang={other} lang={other} title={txt.other}>
+              {l.toUpperCase()}
+            </a>
+          )
+        )}
+      </span>
+      <a
+        href={anchor(lang, 'contacto')}
+        class="btn btn-g cta-h"
+        style="text-decoration: none; background: #33CC99; color: #081C15; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px"
+      >
+        {txt.cta}
+      </a>
+      <button
+        type="button"
+        id="burger-btn"
+        class="burger"
+        data-open-label={txt.open}
+        data-close-label={txt.close}
+        aria-label={txt.open}
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 6px; padding: 0"
+      >
+        <span data-bar="1" style="display:block;width:20px;height:2px;border-radius:2px;background:#FFFFFF;transition:transform 300ms,opacity 300ms;"></span>
+        <span data-bar="2" style="display:block;width:20px;height:2px;border-radius:2px;background:#FFFFFF;transition:transform 300ms,opacity 300ms;"></span>
+        <span data-bar="3" style="display:block;width:20px;height:2px;border-radius:2px;background:#FFFFFF;transition:transform 300ms,opacity 300ms;"></span>
+      </button>
+    </div>
+  </div>
+  <nav
+    id="menu-movil"
+    class="mmenu"
+    aria-label={txt.mobile}
+    hidden
+    style="border-top: 1px solid rgba(255,255,255,0.08); padding: 12px 20px 28px; display: none; flex-direction: column"
+  >
+    {txt.nav.map(([label, id], i) => (
+      <a
+        href={anchor(lang, id)}
+        data-menu-link
+        class="mlink"
+        style={`display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,0.08);color:#FFFFFF;text-decoration:none;font-family:Hanken Grotesk,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;animation-delay:${i * 45}ms`}
+      >
+        <span>{label}</span>
+        <span class="mono" style="font-size: 10px; color: #33CC99">{'0' + (i + 1)}</span>
+      </a>
+    ))}
+    <a
+      href={anchor(lang, 'contacto')}
+      data-menu-link
+      class="btn btn-g"
+      style="margin-top: 20px; text-decoration: none; background: #33CC99; color: #081C15; font-weight: 600; font-size: 16px; padding: 16px; border-radius: 999px; text-align: center"
+    >
+      {txt.cta}
+    </a>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('burger-btn');
+  const menu = document.getElementById('menu-movil');
+  if (btn && menu) {
+    const b1 = btn.querySelector('[data-bar="1"]') as HTMLElement | null;
+    const b2 = btn.querySelector('[data-bar="2"]') as HTMLElement | null;
+    const b3 = btn.querySelector('[data-bar="3"]') as HTMLElement | null;
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      menu.style.display = open ? 'flex' : 'none';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? btn.dataset.closeLabel || 'Close' : btn.dataset.openLabel || 'Open');
+      if (b1) b1.style.transform = open ? 'translateY(8px) rotate(45deg)' : '';
+      if (b2) b2.style.opacity = open ? '0' : '1';
+      if (b3) b3.style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+    };
+    btn.addEventListener('click', () => setOpen(menu.hidden));
+    menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+</script>

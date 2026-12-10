@@ -1,0 +1,110 @@
+---
+import { content, t } from '../i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const { VIDEOS } = content(lang);
+const TEXT = {
+  es: { close: 'Cerrar video', todo: 'Video a completar' },
+  en: { close: 'Close video', todo: 'Video coming soon' },
+};
+const txt = t(TEXT, lang);
+---
+<div
+  id="video-lightbox"
+  class="lb"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Video"
+  hidden
+  style="display: none"
+  data-videos={JSON.stringify(VIDEOS)}
+>
+  <div class="lb-box" id="lb-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; color: #FFFFFF">
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <span id="lb-client" class="mono" style="font-size: 10px; color: #33CC99"></span>
+        <span id="lb-title" class="disp" style="font-size: 22px; font-weight: 600"></span>
+      </span>
+      <button
+        type="button"
+        id="lb-close"
+        aria-label={txt.close}
+        style="width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #FFFFFF; font-size: 22px; cursor: pointer"
+      >
+        ×
+      </button>
+    </div>
+    <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000000">
+      <iframe
+        id="lb-iframe"
+        src=""
+        title="Video"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+      <div id="lb-ph" class="ph" style="border-radius: 20px; display: none">
+        <span>{txt.todo}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const lb = document.getElementById('video-lightbox');
+  if (lb) {
+    const videos = JSON.parse(lb.dataset.videos || '[]');
+    const box = document.getElementById('lb-box');
+    const clientEl = document.getElementById('lb-client');
+    const titleEl = document.getElementById('lb-title');
+    const iframe = document.getElementById('lb-iframe') as HTMLIFrameElement | null;
+    const ph = document.getElementById('lb-ph');
+    const closeBtn = document.getElementById('lb-close');
+
+    const close = () => {
+      lb.hidden = true;
+      lb.style.display = 'none';
+      if (iframe) iframe.src = '';
+    };
+
+    const open = (index: number) => {
+      const v = videos[index] || videos[0];
+      if (!v) return;
+      const id = (v.url?.match(/v=([\w-]+)/) || [])[1];
+      if (clientEl) clientEl.textContent = v.client || '';
+      if (titleEl) titleEl.textContent = v.title || '';
+      if (iframe && ph) {
+        if (id) {
+          iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+          iframe.title = v.title || 'Video';
+          iframe.style.display = 'block';
+          ph.style.display = 'none';
+        } else {
+          iframe.src = '';
+          iframe.style.display = 'none';
+          ph.style.display = 'flex';
+        }
+      }
+      lb.hidden = false;
+      lb.style.display = 'flex';
+    };
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement | null)?.closest('[data-open-video]') as HTMLElement | null;
+      if (trigger) {
+        open(Number(trigger.dataset.openVideo || 0));
+      }
+    });
+
+    lb.addEventListener('click', close);
+    box?.addEventListener('click', (e) => e.stopPropagation());
+    closeBtn?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lb.hidden) close();
+    });
+  }
+</script>

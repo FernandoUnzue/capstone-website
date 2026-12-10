@@ -1,0 +1,198 @@
+---
+import { anchor, content, homePath, t } from '../i18n.js';
+import { pathIn } from '../seo.js';
+
+interface Props {
+  lang: 'es' | 'en';
+  caseKey: string;
+  path: string;
+}
+
+const { lang, caseKey, path } = Astro.props;
+const c = content(lang).CASE_PAGES[caseKey];
+const other = lang === 'es' ? 'en' : 'es';
+
+const TEXT = {
+  es: {
+    nav: 'Navegación del caso',
+    back: '← Volver a casos',
+    home: 'Ir al inicio de Capstone',
+    challenge: 'El desafío',
+    solution: 'La solución',
+    result: 'El resultado',
+    testimonial: '▶ Ver testimonio',
+    talk: 'Hablemos',
+    langLabel: 'Idioma',
+    other: 'English version',
+  },
+  en: {
+    nav: 'Case study navigation',
+    back: '← Back to cases',
+    home: 'Go to the Capstone home page',
+    challenge: 'The challenge',
+    solution: 'The solution',
+    result: 'The result',
+    testimonial: '▶ Watch testimonial',
+    talk: "Let's talk",
+    langLabel: 'Language',
+    other: 'Versión en español',
+  },
+};
+
+const txt = t(TEXT, lang);
+const ctaHref = c.ctaHref.startsWith('#') ? anchor(lang, c.ctaHref.slice(1)) : c.ctaHref;
+const external = c.ctaTarget === '_blank';
+---
+<article class="cs cs-page" aria-label={c.aria}>
+  <div class="cs-bar">
+    <nav aria-label={txt.nav} class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+      <a href={anchor(lang, 'casos')} style="color: #FFFFFF; text-decoration: none; font: 500 15px Rubik, sans-serif; padding: 10px 0; min-height: 44px; white-space: nowrap; display: flex; align-items: center">
+        {txt.back}
+      </a>
+      <span class="mono cs-lbl" style="font-size: 10px; color: #33CC99">{c.label}</span>
+      <span style="display: flex; align-items: center; gap: 14px">
+        <span class="lang-sw" role="group" aria-label={txt.langLabel}>
+          {['es', 'en'].map((l) =>
+            l === lang ? (
+              <span class="lang-on" aria-current="true">{l.toUpperCase()}</span>
+            ) : (
+              <a href={pathIn(path, other)} hreflang={other} lang={other} title={txt.other}>
+                {l.toUpperCase()}
+              </a>
+            )
+          )}
+        </span>
+        <a href={homePath(lang)} aria-label={txt.home} style="display: flex; align-items: center">
+          <img src="/assets/img/capstone.png" alt="Capstone" style="height: 26px; width: auto" />
+        </a>
+      </span>
+    </nav>
+  </div>
+
+  <header class={c.heroClass} style="color: #FFFFFF">
+    <div class="wrap cs-hero" style="padding-top: 96px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <span style="background: #FFFFFF; border-radius: 0 12px 12px 12px; padding: 8px 12px; display: inline-flex">
+          <img src={c.logo} alt={c.logoAlt} style="height: 22px; width: auto; display: block" />
+        </span>
+        <span class="mono" style="font-size: 10px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 8px 12px">{c.place}</span>
+      </div>
+      <h1 class="disp cs-h1" style="margin: 0; font-size: 72px; font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; max-width: 1000px">
+        {c.titleA} <span class="thin">{c.titleB}</span>
+      </h1>
+      <p style="margin: 0; font-size: 20px; line-height: 1.6; color: #C9D2D0; max-width: 720px">{c.lead}</p>
+      <dl class="g4" style="padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); margin: 0">
+        {c.facts.map(([k, v]) => (
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <dt class="mono" style="font-size: 10px; color: #33CC99">{k}</dt>
+            <dd style="margin: 0">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap" style="padding-top: 72px">
+    <figure style="margin: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(8,28,21,0.18); background: #FFFFFF">
+      <div aria-hidden="true" style="display: flex; gap: 7px; padding: 14px 18px; background: #E3E9E7">
+        <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF6B5A"></span>
+        <span style="width: 11px; height: 11px; border-radius: 50%; background: #FFB25C"></span>
+        <span style="width: 11px; height: 11px; border-radius: 50%; background: #33CC99"></span>
+      </div>
+      <img src={c.img} alt={c.imgAlt} style={c.imgStyle || 'width:100%;height:auto;display:block'} />
+    </figure>
+  </div>
+
+  <section class="wrap" style="padding-top: 110px; padding-bottom: 40px">
+    <div class="cs-g">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div class="mono kick" style="color: #178F6B">{txt.challenge}</div>
+        <h2 class="disp" style="margin: 0; font-size: 44px; font-weight: 600; line-height: 1.08">{c.chTitle}</h2>
+      </div>
+      <p style="margin: 0; font-size: 19px; line-height: 1.7; color: #3D4847; align-self: end">{c.ch}</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 70px; padding-bottom: 110px">
+    <div class="cs-g">
+      <div style="display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: 110px">
+        <div class="mono kick" style="color: #178F6B">{txt.solution}</div>
+        <h2 class="disp" style="margin: 0; font-size: 44px; font-weight: 600; line-height: 1.08">
+          {c.soA} <span class="thin">{c.soB}</span>
+        </h2>
+        <p style="margin: 0; color: #3D4847; line-height: 1.65">{c.soLead}</p>
+      </div>
+      <div style="border-top: 1px solid #D5DEDB">
+        {c.feats.map(([ft, d], i) => (
+          <div class="cs-feat">
+            <span class="cs-ico" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <h3 class="disp" style="margin: 0; font-size: 20px; font-weight: 600">{ft}</h3>
+              <p style="margin: 0; color: #3D4847; line-height: 1.6; font-size: 15px">{d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #081C15; color: #FFFFFF">
+    <div class="wrap" style="padding-top: 100px; padding-bottom: 100px; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div class="mono kick" style="color: #33CC99">{txt.result}</div>
+        <h2 class="disp" style="margin: 0; font-size: 44px; font-weight: 600; line-height: 1.08; max-width: 860px">{c.reTitle}</h2>
+      </div>
+      <div class="g4 cs-stats">
+        {c.stats.map(([n, st]) => (
+          <div class="cs-stat">
+            <span class="disp" style={`font-size:${n.length > 5 ? '38px' : '56px'};font-weight:600;line-height:1;color:#FFFFFF`}>{n}</span>
+            <span style="color: #A7B3B1; font-size: 14px; line-height: 1.5">{st}</span>
+          </div>
+        ))}
+      </div>
+      {c.quote && (
+        <figure class="cs-fig" style="margin: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: end; padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.12)">
+          <blockquote class="disp" style="margin:0;font-size:34px;font-weight:500;line-height:1.3">
+            {c.quote}
+            <figcaption style="margin-top: 20px; font: 400 15px Rubik, sans-serif; color: #A7B3B1">
+              <strong style="color: #FFFFFF; font-weight: 500">{c.who}</strong> · {c.role}
+            </figcaption>
+          </blockquote>
+          <button
+            type="button"
+            data-open-video={String(c.video || 0)}
+            class="btn btn-g"
+            style="background: #33CC99; color: #081C15; border: none; border-radius: 999px; padding: 16px 26px; font: 600 15px Rubik, sans-serif; cursor: pointer; white-space: nowrap"
+          >
+            {txt.testimonial}
+          </button>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 90px; padding-bottom: 90px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+      <h2 class="disp" style="margin: 0; font-size: 40px; font-weight: 600; line-height: 1.1">{c.ctaTitle}</h2>
+      {c.source && (
+        <a href={c.source} target="_blank" rel="noopener noreferrer" class="mono" style="font-size: 11px; color: #178F6B; text-decoration: none">
+          {c.sourceLabel}
+        </a>
+      )}
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap">
+      <a
+        href={ctaHref}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        class="btn"
+        style="text-decoration: none; border: 1px solid #081C15; color: #081C15; padding: 16px 24px; border-radius: 999px; font-weight: 500"
+      >
+        {c.ctaLabel}
+      </a>
+      <a href={anchor(lang, 'contacto')} class="btn btn-g" style="text-decoration: none; background: #33CC99; color: #081C15; padding: 16px 26px; border-radius: 999px; font-weight: 600">
+        {txt.talk}
+      </a>
+    </div>
+  </section>
+</article>

@@ -1,7 +1,11 @@
 import { content, LANGS, OG_LOCALE } from './i18n.js';
 
-// Dominio canónico. Se puede sobrescribir con la variable de entorno VITE_SITE_URL al compilar.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.capstoneside.com').replace(/\/$/, '');
+// Dominio canónico. Se puede sobrescribir con SITE_URL al compilar.
+export const SITE_URL = (
+  (typeof import.meta !== 'undefined' && import.meta.env?.SITE) ||
+  (typeof process !== 'undefined' && process.env?.SITE_URL) ||
+  'https://www.capstoneside.com'
+).replace(/\/$/, '');
 
 export const ORG = {
   name: 'Capstone',
@@ -157,7 +161,7 @@ function homeJsonLd(lang) {
         name,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
-        url: name === 'Enerflux' ? 'https://www.enerflux.com.ar' : homeUrl(lang) + '#fidelyflux',
+        url: name === 'Enerflux' ? 'https://www.enerflux.com.ar' : 'https://www.fidelyflux.com',
         description: name === 'Enerflux' ? L[lang].enerflux : L[lang].fidelyflux,
         publisher: { '@id': SITE_URL + '/#org' },
       })),

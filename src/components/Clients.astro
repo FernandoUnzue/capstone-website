@@ -1,0 +1,56 @@
+---
+import { t } from '../i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const TEXT = {
+  es: { aria: 'Clientes', trust1: 'Confían', trust2: 'en nosotros' },
+  en: { aria: 'Clients', trust1: 'Trusted', trust2: 'by' },
+};
+
+const txt = t(TEXT, lang);
+
+const LOGOS = [
+  { src: '/assets/img/enel.png', alt: 'Enel' },
+  { src: '/assets/img/cfi.png', alt: 'CFI' },
+  { src: '/assets/img/mia-world.png', alt: 'MIA World' },
+  { src: '/assets/img/hofstetter.png', alt: 'Hofstetter' },
+  { src: '/assets/img/avc-internettv.png', alt: 'AVC internet·tv' },
+  { src: '/assets/img/acf-fiorentina.png', alt: 'ACF Fiorentina' },
+  { src: '/assets/img/centro-de-estudios-digestivos.png', alt: 'Centro de Estudios Digestivos' },
+  { src: '/assets/img/magiis.png', alt: 'Magiis' },
+  { src: '/assets/img/alohar.png', alt: 'Alohar' },
+  { src: '/assets/img/gazeta-celesi.png', alt: 'Gazeta Celesi' },
+  { src: '/assets/img/fabiani.png', alt: 'Fabiani' },
+  { src: '/assets/img/haciendo-camino.png', alt: 'Haciendo Camino', height: '40px' },
+  { src: '/assets/img/jumpit-zone.png', alt: 'Jumpit Zone' },
+  { src: '/assets/img/electroterma.png', alt: 'Electroterma', height: '26px' },
+  { src: '/assets/img/terrasur.png', alt: 'Terrasur', height: '40px' },
+  { src: '/assets/img/provincia-de-san-luis.png', alt: 'Provincia de San Luis', height: '38px' },
+];
+---
+<section aria-label={txt.aria} style="background: #FFFFFF; padding: 56px 0 52px; border-bottom: 1px solid #E2E8E7">
+  <div class="wrap" style="display: flex; align-items: center; gap: 48px">
+    <span class="mono" style="flex: none; color: #586462; font-size: 11px; line-height: 1.5; width: 120px">
+      {txt.trust1}<br />{txt.trust2}
+    </span>
+    <div class="fade" style="flex: 1; overflow: hidden; min-width: 0">
+      <div class="marquee" style="gap: 72px; align-items: center">
+        <div style="display: flex; gap: 72px; align-items: center">
+          {LOGOS.map((l) => (
+            <img loading="lazy" decoding="async" class="cl" src={l.src} alt={l.alt} style={l.height ? `height: ${l.height}` : undefined} />
+          ))}
+        </div>
+        <div aria-hidden="true" style="display: flex; gap: 72px; align-items: center">
+          {LOGOS.map((l) => (
+            <img loading="lazy" decoding="async" class="cl" src={l.src} alt={l.alt} style={l.height ? `height: ${l.height}` : undefined} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

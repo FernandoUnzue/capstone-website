@@ -1,0 +1,80 @@
+---
+import { content, t } from '../i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const { VIDEOS } = content(lang);
+const cur = VIDEOS[0];
+
+const TEXT = {
+  es: {
+    kick: 'Casos en video',
+    h2a: 'Escuchalo de ',
+    h2b: 'nuestros clientes.',
+    lead: 'Testimonios y recorridos por cada proyecto, contados por quienes lo usan todos los días.',
+    play: 'Reproducir video',
+    soon: 'Video a completar',
+    more: 'Más videos',
+  },
+  en: {
+    kick: 'Video cases',
+    h2a: 'Hear it from ',
+    h2b: 'our clients.',
+    lead: 'Testimonials and walkthroughs of each project, told by the people who use it every day.',
+    play: 'Play video',
+    soon: 'Video coming soon',
+    more: 'More videos',
+  },
+};
+
+const txt = t(TEXT, lang);
+const gridStyle = VIDEOS.length > 1 ? '' : 'grid-template-columns:minmax(0,1fr);max-width:1000px';
+---
+<section id="videos" style="background: #04110C; color: #FFFFFF; padding: 130px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 24px; max-width: 760px">
+        <div class="mono kick reveal" style="color: #33CC99">{txt.kick}</div>
+        <h2 class="disp h-l reveal" style="font-size: 64px; font-weight: 600; color: #FFFFFF">
+          {txt.h2a}<em>{txt.h2b}</em>
+        </h2>
+      </div>
+      <p class="reveal" style="margin: 0; max-width: 360px; color: #A7B3B1; line-height: 1.65">{txt.lead}</p>
+    </div>
+    <div class="video" style={gridStyle}>
+      <div class="grow" style="display: flex; flex-direction: column; gap: 24px">
+        <div class={cur.bgClass} style="position: relative; aspect-ratio: 16 / 9; border-radius: 32px; overflow: hidden; background-color: #0F2A20; display: flex; align-items: center; justify-content: center">
+          {cur.img && <img loading="lazy" decoding="async" src={cur.img} alt={cur.title} style="position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); object-fit: cover; filter: blur(1.5px) saturate(1.05)" />}
+          <div style="position: absolute; inset: 0; background: rgba(4,17,12,0.45)"></div>
+          {cur.url ? (
+            <button
+              type="button"
+              data-open-video="0"
+              aria-label={txt.play}
+              style="position: relative; width: 104px; height: 104px; border-radius: 50%; border: none; background: #33CC99; cursor: pointer; display: flex; align-items: center; justify-content: center"
+            >
+              <span class="pulse" aria-hidden="true"></span>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="#081C15" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+            </button>
+          ) : (
+            <span class="ph" style="border-radius: 32px; z-index: 1">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+              <span>{txt.soon}<br />{cur.client}</span>
+            </span>
+          )}
+          <span class="mono" style="position: absolute; left: 28px; top: 26px; font-size: 11px; background: rgba(4,17,12,0.7); padding: 8px 12px; border-radius: 999px">{cur.client}</span>
+          <span class="mono" style="position: absolute; right: 28px; bottom: 24px; font-size: 11px; background: rgba(4,17,12,0.7); padding: 8px 12px; border-radius: 999px">{cur.dur}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <h3 class="disp" style="font-size: 34px; font-weight: 600; color: #FFFFFF; line-height: 1.1">{cur.title}</h3>
+          <p style="margin: 0; color: #A7B3B1; font-size: 17px; line-height: 1.6; font-style: italic">
+            “{cur.quote}” <span style="font-style: normal; color: #7D8B88">— {cur.who}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

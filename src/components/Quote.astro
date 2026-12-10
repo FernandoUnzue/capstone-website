@@ -1,0 +1,36 @@
+---
+import { t } from '../i18n.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const TEXT = {
+  es: {
+    q1: 'Encontramos las ',
+    q2: 'oportunidades ocultas',
+    q3: ' que hacen que tu negocio funcione aún mejor.',
+    sub: '— Blending data for smoother businesses',
+  },
+  en: {
+    q1: 'We find the ',
+    q2: 'hidden opportunities',
+    q3: ' that make your business run even better.',
+    sub: '— Blending data for smoother businesses',
+  },
+};
+
+const txt = t(TEXT, lang);
+---
+<section style="background: #081C15; color: #FFFFFF; padding: 150px 0; position: relative; overflow: hidden">
+  <img loading="lazy" decoding="async" class="iso-spin" src="/assets/img/img-478ab867.png" alt="" aria-hidden="true" style="position: absolute; left: -160px; top: 50%; margin-top: -300px; width: 600px; height: 600px; opacity: 0.08; animation-duration: 120s" />
+  <div class="wrap" style="position: relative; display: flex; flex-direction: column; gap: 36px">
+    <img loading="lazy" decoding="async" src="/assets/img/favicon.png" alt="" aria-hidden="true" class="reveal" style="width: 72px; height: 72px" />
+    <blockquote class="disp reveal-clip h-l" style="font-size: 60px; font-weight: 600; color: #FFFFFF; max-width: 1100px; line-height: 1.08">
+      {txt.q1}<em>{txt.q2}</em>{txt.q3}
+    </blockquote>
+    <span class="mono reveal" style="color: #7D8B88">{txt.sub}</span>
+  </div>
+</section>

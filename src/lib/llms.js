@@ -1,30 +1,42 @@
-import { renderToString } from 'react-dom/server';
-import App from './App.jsx';
-import { content, LANGS } from './i18n.js';
-import { casePath, CASE_SLUGS, getMeta, headTags, parsePath, pathIn, ROUTES, SITE_URL } from './seo.js';
-
-export { LANGS, ROUTES, SITE_URL, parsePath, pathIn };
-
-export function render(path) {
-  return { html: renderToString(<App initialPath={path} />), head: headTags(path), lang: getMeta(path).lang };
-}
+import { content } from '../i18n.js';
+import { casePath, CASE_SLUGS, SITE_URL } from '../seo.js';
 
 const LLM = {
   es: {
     intro: 'Capstone (Data on your side™) desarrolla e implementa software a medida, plataformas de datos e inteligencia artificial para organizaciones de Argentina, Europa y Latinoamérica. Es la empresa detrás de Enerflux (gestión de datos energéticos) y FidelyFlux (fidelización de clientes).',
-    offices: 'Oficinas: Mar del Plata (Argentina) y Madrid (España)', contact: 'Contacto', founders: 'Equipo fundador: Ignacio Noli (Business Director), Fernando Unzué (Technology Director), Mariano Faiella (Digital Transformation)',
-    services: 'Servicios', products: 'Productos', cases: 'Casos de éxito', videos: 'Videos', caseH: 'Caso', challenge: 'El desafío', solution: 'La solución', result: 'El resultado',
+    offices: 'Oficinas: Mar del Plata (Argentina) y Madrid (España)',
+    contact: 'Contacto',
+    founders: 'Equipo fundador: Ignacio Noli (Business Director), Fernando Unzué (Technology Director), Mariano Faiella (Digital Transformation)',
+    services: 'Servicios',
+    products: 'Productos',
+    cases: 'Casos de éxito',
+    videos: 'Videos',
+    caseH: 'Caso',
+    challenge: 'El desafío',
+    solution: 'La solución',
+    result: 'El resultado',
     enerflux: 'plataforma para empresas energéticas, cooperativas, reguladores e industrias. Unifica datos de medición, calidad y operación para detectar desvíos, optimizar recursos y automatizar reportes regulatorios.',
     fidelyflux: 'plataforma de fidelización con puntos, premios y beneficios, para shoppings, comercios, entidades públicas, cooperativas y distribuidoras.',
-    full: 'Versión completa con el detalle de cada caso', other: 'English version',
+    full: 'Versión completa con el detalle de cada caso',
+    other: 'English version',
   },
   en: {
     intro: 'Capstone (Data on your side™) builds and implements custom software, data platforms and artificial intelligence for organizations in Argentina, Europe and Latin America. It is the company behind Enerflux (energy data management) and FidelyFlux (customer loyalty).',
-    offices: 'Offices: Mar del Plata (Argentina) and Madrid (Spain)', contact: 'Contact', founders: 'Founding team: Ignacio Noli (Business Director), Fernando Unzué (Technology Director), Mariano Faiella (Digital Transformation)',
-    services: 'Services', products: 'Products', cases: 'Case studies', videos: 'Videos', caseH: 'Case study', challenge: 'The challenge', solution: 'The solution', result: 'The result',
+    offices: 'Offices: Mar del Plata (Argentina) and Madrid (Spain)',
+    contact: 'Contact',
+    founders: 'Founding team: Ignacio Noli (Business Director), Fernando Unzué (Technology Director), Mariano Faiella (Digital Transformation)',
+    services: 'Services',
+    products: 'Products',
+    cases: 'Case studies',
+    videos: 'Videos',
+    caseH: 'Case study',
+    challenge: 'The challenge',
+    solution: 'The solution',
+    result: 'The result',
     enerflux: 'platform for energy companies, cooperatives, regulators and industry. It unifies metering, quality and operations data to detect deviations, optimize resources and automate regulatory reporting.',
     fidelyflux: 'loyalty platform with points, rewards and benefits, for shopping malls, retailers, public bodies, cooperatives and utilities.',
-    full: 'Full version with the details of every case study', other: 'Versión en español',
+    full: 'Full version with the details of every case study',
+    other: 'Versión en español',
   },
 };
 
@@ -43,7 +55,7 @@ export function llmsTxt(lang = 'es', full = false) {
   for (const s of SERVICES) L.push(`- **${s.name}**: ${s.text} (${s.items.join(', ')})`);
   L.push('', `## ${t.products}`, '');
   L.push(`- [Enerflux](https://www.enerflux.com.ar): ${t.enerflux}`);
-  L.push(`- [FidelyFlux](${home}#fidelyflux): ${t.fidelyflux}`);
+  L.push(`- [FidelyFlux](https://www.fidelyflux.com): ${t.fidelyflux}`);
   L.push('', `## ${t.cases}`, '');
   for (const c of CASES) L.push(`- [${c.client} (${c.geo})](${SITE_URL}${casePath(c.detail, lang)}): ${c.text}`);
   L.push('', `## ${t.videos}`, '');

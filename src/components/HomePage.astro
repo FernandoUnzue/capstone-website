@@ -1,0 +1,33 @@
+---
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Clients from './Clients.astro';
+import Services from './Services.astro';
+import Products from './Products.astro';
+import Videos from './Videos.astro';
+import Cases from './Cases.astro';
+import Quote from './Quote.astro';
+import HowWeWork from './HowWeWork.astro';
+import Team from './Team.astro';
+import Contact from './Contact.astro';
+
+interface Props {
+  lang: 'es' | 'en';
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+---
+<Header lang={lang} path={path} />
+<main>
+  <Hero lang={lang} />
+  <Clients lang={lang} />
+  <Services lang={lang} />
+  <Products lang={lang} />
+  <Videos lang={lang} />
+  <Cases lang={lang} />
+  <Quote lang={lang} />
+  <HowWeWork lang={lang} />
+  <Team lang={lang} />
+  <Contact lang={lang} />
+</main>

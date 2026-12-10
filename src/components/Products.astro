@@ -1,0 +1,196 @@
+---
+import { anchor, t } from '../i18n.js';
+import { casePath } from '../seo.js';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const TEXT = {
+  es: {
+    kick: 'Productos Capstone',
+    h2a: 'Lo aprendido en cada proyecto, ',
+    h2b: 'convertido en plataforma.',
+    lead: 'Productos listos para implementar, con el equipo Capstone detrás de cada implementación.',
+    efTag: '01 · Energía · Industria · Regulación',
+    efTitle: 'Más eficiencia en el monitoreo, control y gestión de recursos energéticos.',
+    efText: 'Un producto pensado para empresas energéticas, cooperativas, reguladores e industrias. Unifica datos de medición, calidad y operación en una sola plataforma para detectar desvíos a tiempo, optimizar recursos y automatizar reportes y procesos.',
+    efGo: 'Ir a enerflux.com.ar ↗',
+    demo1: 'Solicitar demo',
+    ffImg: 'Panel y app de FidelyFlux',
+    ffTitleA: 'Gestioná la fidelización ',
+    ffTitleB: 'en un solo lugar.',
+    ffText: 'Una plataforma para que tus clientes, asociados o vecinos vuelvan una y otra vez. Puntos, premios y beneficios en un solo lugar, con datos en tiempo real para conocerlos mejor. Pensada para shoppings, comercios, entidades públicas, cooperativas y distribuidoras.',
+    ffGo: 'Ir a fidelyflux.com ↗',
+    demo2: 'Solicitar demo',
+    pcKick: 'Casos con nuestros productos',
+    pcA: 'Productos que ya están ',
+    pcB: 'funcionando.',
+    slImg: 'Plataforma de datos de San Luis',
+    slTag: 'Enerflux · Provincia de San Luis',
+    slTitle: 'Plataforma de datos para el sector energético y productivo',
+    slText: 'Junto al ente regulador provincial, integramos datos de calidad de servicio y operación para fiscalizar, anticipar desvíos y automatizar reportes. Proyecto en dos etapas.',
+    slVideo: '▶ Ver el testimonio en video',
+    full: 'Ver caso completo →',
+    ffOrigin: 'Programas que le dieron origen',
+    miaImg: 'Sitio web de MIA World',
+    miaTag: 'Fintech · Italia',
+    miaText: 'Cashback y beneficios con red de comercios adheridos.',
+    fioImg: 'App Viola de ACF Fiorentina',
+    fioTag: 'Deporte · Italia',
+    fioText: 'Co-marketing de fidelización en el fútbol, con app para comercios.',
+    fabImg: 'App Fabiani',
+    fabTag: 'Retail de lujo · Italia',
+    fabText: 'Puntos, tarjeta digital y promociones personalizadas.',
+  },
+  en: {
+    kick: 'Capstone products',
+    h2a: 'What we learn in every project, ',
+    h2b: 'turned into a platform.',
+    lead: 'Ready-to-deploy products, with the Capstone team behind every implementation.',
+    efTag: '01 · Energy · Industry · Regulation',
+    efTitle: 'More efficient monitoring, control and management of energy resources.',
+    efText: 'A product designed for energy companies, cooperatives, regulators and industry. It unifies metering, quality and operations data in a single platform to catch deviations early, optimize resources and automate reporting and processes.',
+    efGo: 'Go to enerflux.com.ar ↗',
+    demo1: 'Request a demo',
+    ffImg: 'FidelyFlux dashboard and app',
+    ffTitleA: 'Manage loyalty ',
+    ffTitleB: 'in one place.',
+    ffText: 'A platform that keeps your customers, members or residents coming back again and again. Points, rewards and benefits in one place, with real-time data to get to know them better. Designed for malls, retailers, public entities, cooperatives and utilities.',
+    ffGo: 'Go to fidelyflux.com ↗',
+    demo2: 'Request a demo',
+    pcKick: 'Cases with our products',
+    pcA: 'Products already ',
+    pcB: 'up and running.',
+    slImg: 'San Luis data platform',
+    slTag: 'Enerflux · Province of San Luis',
+    slTitle: 'Data platform for the energy and productive sectors',
+    slText: 'Together with the provincial regulator, we integrated service-quality and operations data to oversee, anticipate deviations and automate reporting. A two-stage project.',
+    slVideo: '▶ Watch the video testimonial',
+    full: 'See full case →',
+    ffOrigin: 'The programs behind it',
+    miaImg: 'MIA World website',
+    miaTag: 'Fintech · Italy',
+    miaText: 'Cashback and benefits with a network of partner merchants.',
+    fioImg: 'ACF Fiorentina Viola app',
+    fioTag: 'Sports · Italy',
+    fioText: 'Loyalty co-marketing in football, with an app for merchants.',
+    fabImg: 'App Fabiani',
+    fabTag: 'Luxury retail · Italy',
+    fabText: 'Points, digital card and personalized promotions.',
+  },
+};
+
+const txt = t(TEXT, lang);
+---
+<section id="productos" style="background: #081C15; color: #FFFFFF; padding: 120px 0 0; position: relative; overflow: hidden">
+  <div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; padding-bottom: 64px">
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 760px">
+      <div class="mono kick reveal" style="color: #33CC99">{txt.kick}</div>
+      <h2 class="disp h-l reveal" style="font-size: 64px; font-weight: 600; color: #FFFFFF">
+        {txt.h2a}<span class="thin">{txt.h2b}</span>
+      </h2>
+    </div>
+    <p class="reveal" style="margin: 0; max-width: 360px; color: #A7B3B1; line-height: 1.65">{txt.lead}</p>
+  </div>
+  <div class="prod">
+    <article id="enerflux" class="bg-enerflux panel-prod" style="min-height: 680px; padding: 56px; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; position: relative">
+      <span class="mono" style="position: absolute; top: 40px; left: 56px; font-size: 11px; color: #FFD8AE">{txt.efTag}</span>
+      <div class="logo-box" style="background: #FFFFFF; border-radius: 0 28px 28px 28px; padding: 18px 24px; align-self: flex-start">
+        <img loading="lazy" decoding="async" src="/assets/img/enerflux.png" alt="Enerflux" style="height: 44px; width: auto; display: block" />
+      </div>
+      <h3 class="disp" style="font-size: 40px; font-weight: 600; color: #FFFFFF; max-width: 540px">{txt.efTitle}</h3>
+      <p style="margin: 0; color: #E2E8E7; max-width: 500px; line-height: 1.6">{txt.efText}</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a href="https://www.enerflux.com.ar" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration: none; background: #FF8C00; color: #081C15; font-weight: 600; padding: 16px 26px; border-radius: 999px">{txt.efGo}</a>
+        <a href={anchor(lang, 'contacto')} class="btn" style="text-decoration: none; border: 1px solid rgba(255,255,255,0.5); color: #FFFFFF; padding: 15px 24px; border-radius: 999px; font-weight: 500">{txt.demo1}</a>
+      </div>
+    </article>
+    <article id="fidelyflux" class="panel-prod" style="min-height: 680px; background: #FBF5EA; color: #1A140C; display: flex; flex-direction: column; position: relative; overflow: hidden">
+      <div aria-hidden="true" style="position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(226,166,58,0.35), rgba(226,166,58,0) 70%)"></div>
+      <span class="mono" style="position: absolute; top: 40px; left: 56px; font-size: 11px; color: #8A5A10; z-index: 1">02 · Loyalty · Rewards</span>
+      <div style="position: relative; height: 330px; margin-top: 70px; padding: 0 40px; display: flex; justify-content: center; align-items: flex-end">
+        <img loading="lazy" decoding="async" src="/assets/img/ff-devices.png" alt={txt.ffImg} style="max-height: 100%; max-width: 100%; width: auto; display: block; filter: drop-shadow(0 28px 34px rgba(74,48,8,0.2))" />
+      </div>
+      <div style="padding: 32px 56px 56px; display: flex; flex-direction: column; gap: 20px; position: relative">
+        <div class="logo-box" style="align-self: flex-start">
+          <img loading="lazy" decoding="async" src="/assets/img/fidelyflux-color.svg" alt="FidelyFlux · Loyalty · Rewards" style="height: 56px; width: auto; display: block" />
+        </div>
+        <h3 class="disp" style="font-size: 40px; font-weight: 600; color: #1A140C; max-width: 540px">
+          {txt.ffTitleA}<span style="color: #B87C18">{txt.ffTitleB}</span>
+        </h3>
+        <p style="margin: 0; color: #5A4A35; max-width: 500px; line-height: 1.6">{txt.ffText}</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a href="https://www.fidelyflux.com" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration: none; background: linear-gradient(135deg, #E8A93A, #C47F12); color: #1A140C; font-weight: 600; padding: 16px 26px; border-radius: 999px">{txt.ffGo}</a>
+          <a href={anchor(lang, 'contacto')} class="btn" style="text-decoration: none; border: 1px solid #1A140C; color: #1A140C; padding: 15px 24px; border-radius: 999px; font-weight: 500">{txt.demo2}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="wrap" style="padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div class="mono kick reveal" style="color: #33CC99">{txt.pcKick}</div>
+        <h3 class="disp reveal" style="font-size: 44px; font-weight: 600; color: #FFFFFF">
+          {txt.pcA}<span class="thin">{txt.pcB}</span>
+        </h3>
+      </div>
+    </div>
+    <div class="g2" style="gap: 24px; align-items: stretch">
+      <article class="lift reveal" style="background: #0F2A20; border: 1px solid rgba(255,255,255,0.1); border-radius: 0 40px 40px 40px; overflow: hidden; display: flex; flex-direction: column">
+        <div style="height: 260px; overflow: hidden; position: relative">
+          <img loading="lazy" decoding="async" src="/assets/img/plataforma-de-datos-de-san-luis.jpg" alt={txt.slImg} style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block" />
+          <span style="position: absolute; left: 18px; bottom: 18px; background: #FFFFFF; border-radius: 0 12px 12px 12px; padding: 8px 12px">
+            <img loading="lazy" decoding="async" src="/assets/img/enerflux.png" alt="Enerflux" style="height: 22px; width: auto; display: block" />
+          </span>
+        </div>
+        <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+          <span class="mono" style="font-size: 10px; color: #FFB25C">{txt.slTag}</span>
+          <h4 class="disp" style="margin: 0; font-size: 28px; font-weight: 600; color: #FFFFFF">{txt.slTitle}</h4>
+          <p style="margin: 0; color: #A7B3B1; line-height: 1.6; font-size: 15px">{txt.slText}</p>
+          <button type="button" data-open-video="0" style="margin-top: auto; padding: 8px 0 0; align-self: flex-start; background: none; border: none; cursor: pointer; color: #33CC99; font: 500 15px Rubik, sans-serif; margin-bottom: 4px">
+            {txt.slVideo}
+          </button>
+          <a href={casePath('sanluis', lang)} style="padding: 0; align-self: flex-start; color: #FFFFFF; font: 500 15px Rubik, sans-serif; text-decoration: none">
+            {txt.full}
+          </a>
+        </div>
+      </article>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 14px; padding-bottom: 4px">
+          <img loading="lazy" decoding="async" src="/assets/img/fidelyflux-reverse.svg" alt="FidelyFlux" style="height: 34px; width: auto; display: block" />
+          <span class="mono" style="font-size: 10px; color: #E3B260">{txt.ffOrigin}</span>
+        </div>
+        <article class="lift reveal" style="background: #0F2A20; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 150px minmax(0, 1fr); flex: 1">
+          <div style="background: #FFFFFF"><img loading="lazy" decoding="async" src="/assets/img/sitio-web-de-mia-world.jpg" alt={txt.miaImg} style="width: 100%; height: 100%; object-fit: cover; object-position: 16% center; display: block" /></div>
+          <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center">
+            <span class="mono" style="font-size: 10px; color: #E3B260">{txt.miaTag}</span>
+            <h4 class="disp" style="margin: 0; font-size: 20px; font-weight: 600; color: #FFFFFF">MIA World</h4>
+            <p style="margin: 0; color: #A7B3B1; font-size: 14px; line-height: 1.5">{txt.miaText}</p>
+            <a href={casePath('mia', lang)} style="padding: 4px 0 0; align-self: flex-start; color: #E3B260; font: 500 14px Rubik, sans-serif; text-decoration: none">{txt.full}</a>
+          </div>
+        </article>
+        <article class="lift reveal" style="background: #0F2A20; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 150px minmax(0, 1fr); flex: 1">
+          <div style="background: #FFFFFF"><img loading="lazy" decoding="async" src="/assets/img/app-viola-de-acf-fiorentina.jpg" alt={txt.fioImg} style="width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block" /></div>
+          <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center">
+            <span class="mono" style="font-size: 10px; color: #E3B260">{txt.fioTag}</span>
+            <h4 class="disp" style="margin: 0; font-size: 20px; font-weight: 600; color: #FFFFFF">ACF Fiorentina · In Viola Card</h4>
+            <p style="margin: 0; color: #A7B3B1; font-size: 14px; line-height: 1.5">{txt.fioText}</p>
+            <a href={casePath('fiorentina', lang)} style="padding: 4px 0 0; align-self: flex-start; color: #E3B260; font: 500 14px Rubik, sans-serif; text-decoration: none">{txt.full}</a>
+          </div>
+        </article>
+        <article class="lift reveal" style="background: #0F2A20; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 150px minmax(0, 1fr); flex: 1">
+          <div style="background: #FFFFFF"><img loading="lazy" decoding="async" src="/assets/img/app-fabiani.jpg" alt={txt.fabImg} style="width: 100%; height: 100%; object-fit: cover; object-position: 20% top; display: block" /></div>
+          <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center">
+            <span class="mono" style="font-size: 10px; color: #E3B260">{txt.fabTag}</span>
+            <h4 class="disp" style="margin: 0; font-size: 20px; font-weight: 600; color: #FFFFFF">Fabiani Gioiellerie</h4>
+            <p style="margin: 0; color: #A7B3B1; font-size: 14px; line-height: 1.5">{txt.fabText}</p>
+            <a href={casePath('fabiani', lang)} style="padding: 4px 0 0; align-self: flex-start; color: #E3B260; font: 500 14px Rubik, sans-serif; text-decoration: none">{txt.full}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

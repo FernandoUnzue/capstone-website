@@ -1,0 +1,61 @@
+---
+import '../styles.css';
+import { LANGS, OG_LOCALE } from '../i18n.js';
+import { getMeta } from '../seo.js';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+interface Props {
+  path: string;
+  noindex?: boolean;
+}
+
+const { path, noindex = false } = Astro.props;
+const meta = getMeta(path);
+const absImage = meta.image.startsWith('http') ? meta.image : `${meta.url.split('/').slice(0, 3).join('/')}${meta.image}`;
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const jsonLd = JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,500&family=Caveat:wght@700&family=Rubik:wght@300;400;500;600&display=swap"
+    />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {!noindex && <link rel="canonical" href={meta.url} />}
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={meta.alternates[l]} />)}
+    <link rel="alternate" hreflang="x-default" href={meta.alternates.es} />
+    <meta name="robots" content={robots} />
+    <meta property="og:type" content={meta.type} />
+    <meta property="og:site_name" content="Capstone" />
+    <meta property="og:locale" content={OG_LOCALE[meta.lang]} />
+    {LANGS.filter((l) => l !== meta.lang).map((l) => (
+      <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
+    ))}
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={meta.url} />
+    <meta property="og:image" content={absImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={absImage} />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <div style="width: 100%; font-family: Rubik, system-ui, sans-serif; color: #081C15; background: #FFFFFF; overflow-x: clip">
+      <div class="progress" aria-hidden="true"></div>
+      <slot />
+      <Footer lang={meta.lang} />
+      <Lightbox lang={meta.lang} />
+    </div>
+  </body>
+</html>
