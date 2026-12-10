@@ -1,77 +1,125 @@
-# Capstone · Sitio web
+# Capstone · Sitio web (`capstoneside.com`)
 
-Sitio en **React 18 + Vite**, prerenderizado a HTML estático (SSG) para SEO e indexación por buscadores y asistentes de IA. Formulario de contacto con función serverless de Vercel que envía por SMTP.
+Sitio institucional de **Capstone** (*Data on your side™*) construido con **Astro** en modo estático (`output: 'static'`), optimizado para rendimiento (zero-JS por defecto en el cliente), SEO técnico e indexación por buscadores y asistentes de IA. Incluye formulario de contacto con función serverless en Vercel vía SMTP.
+
+---
 
 ## Comandos
 
 ```sh
 npm install
-npm run dev       # http://localhost:5173 (incluye /api/contact; sin SMTP_PASS imprime el mensaje en consola)
-npm run build     # build cliente + SSR + prerender → dist/
-npm run preview   # sirve dist/ (sin /api)
+npm run dev       # http://localhost:4321 (sitio estático en desarrollo)
+npm run build     # compilación Astro → dist/ (HTML estático + sitemap.xml + robots.txt + llms*.txt)
+npm run preview   # previsualiza dist/ localmente
 ```
 
-## Estructura
+> Nota: Para probar `/api/contact` localmente con funciones serverless de Vercel podés usar `vercel dev`.
 
-```
-index.html                 plantilla (Vite inyecta <head> y HTML prerenderizado)
+---
+
+## Estructura del proyecto
+
+```text
+astro.config.mjs           Configuración de Astro (output: 'static', build.format: 'file')
+vercel.json                Build, outputDirectory: dist, cleanUrls, cabeceras de caché y seguridad
+api/
+  contact.js               Función serverless (POST /api/contact): validación, antispam y envío SMTP
+public/
+  assets/
+    img/                   Imágenes, logos de clientes, casos y productos (incl. SVG y PNG)
+    video/                 Video de fondo (hero-bg.mp4)
 src/
-  main.jsx                 hidratación en el navegador
-  entry-server.jsx         render a string + generador de llms.txt
-  App.jsx                  layout y enrutador mínimo (/ y /casos/:slug)
-  data.js                  contenido: servicios, casos, videos
-  seo.js                   dominio, rutas, <title>/description, Open Graph, JSON-LD
-  css.js                   helper s("css en línea") → objeto de estilos React
-  styles.css               estilos globales
-  components/              una sección por componente + ContactForm, CaseStudy, Lightbox
-api/contact.js             función serverless: valida, antispam y envía por SMTP (domain.com)
-scripts/prerender.mjs      genera las páginas HTML, sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html
-public/assets/             imágenes y video
+  layouts/
+    BaseLayout.astro       <head> SEO completo, meta OG/Twitter, hreflang, JSON-LD, Footer y Lightbox
+  components/
+    Header.astro           Navegación sticky, mega-menú de productos y selector ES/EN
+    HomePage.astro         Composición de secciones de la home
+    Hero.astro             Hero con spotlight interactivo y collage de dispositivos
+    Clients.astro          Marquesina de logos de clientes
+    Services.astro         Contadores animados y acordeón de servicios
+    Products.astro         Showcase de Enerflux y FidelyFlux + casos destacados
+    Videos.astro           Sección de testimonios en video
+    Cases.astro            Portfolio filtrable por categoría con grid adaptativo
+    Quote.astro            Cita de marca
+    HowWeWork.astro        Metodología en 4 pasos sobre video de fondo
+    Team.astro             Equipo fundador
+    Contact.astro          Datos de contacto y formulario conectado a /api/contact
+    CaseStudy.astro        Plantilla completa para cada ruta de caso de éxito
+    Lightbox.astro         Modal global para reproducción de videos (YouTube nocookie)
+    Footer.astro           Pie de página
+  pages/
+    index.astro            Home en español (/)
+    en.astro               Home en inglés (/en)
+    404.astro              Página 404 con noindex
+    casos/[slug].astro     Rutas estáticas de casos en español (/casos/<slug>)
+    en/cases/[slug].astro  Rutas estáticas de casos en inglés (/en/cases/<slug>)
+    sitemap.xml.js         Endpoint estático para sitemap.xml con hreflang
+    robots.txt.js          Endpoint estático para robots.txt (buscadores + bots de IA)
+    llms.txt.js            Resumen Markdown para IA en español (/llms.txt)
+    llms-full.txt.js       Detalle completo Markdown para IA en español (/llms-full.txt)
+    en/llms.txt.js         Resumen Markdown para IA en inglés (/en/llms.txt)
+    en/llms-full.txt.js    Detalle completo Markdown para IA en inglés (/en/llms-full.txt)
+  lib/
+    llms.js                Generador de contenido Markdown para llms.txt / llms-full.txt
+  data.js                  Contenido en español (servicios, casos, videos)
+  data.en.js               Contenido en inglés (servicios, casos, videos)
+  i18n.js                  Helpers de idioma (content, t, homePath, anchor, OG_LOCALE)
+  seo.js                   Dominio canónico, rutas, metas por página y grafos JSON-LD
+  styles.css               Estilos globales, animaciones y responsive
 ```
+
+---
 
 ## Idiomas (español e inglés)
 
 | Página | Español | Inglés |
 |---|---|---|
 | Inicio | `/` | `/en` |
-| Caso | `/casos/<slug>` | `/en/cases/<slug>` |
+| Casos de éxito | `/casos/<slug>` | `/en/cases/<slug>` |
+| Resumen IA | `/llms.txt` | `/en/llms.txt` |
+| Detalle IA | `/llms-full.txt` | `/en/llms-full.txt` |
 
-- Contenido (servicios, casos, videos): `src/data.js` (es) y `src/data.en.js` (en), con la misma estructura. **Al cambiar uno, actualizar el otro.**
-- Textos de la interfaz: cada componente tiene su diccionario `TEXT = { es: {…}, en: {…} }`.
-- `src/i18n.js`: contexto de idioma (`useLang`, `useT`), `content(lang)` y `anchor(lang, id)` para enlaces a secciones.
-- El selector ES/EN lleva a la página equivalente en el otro idioma.
-- SEO por idioma: `<html lang>`, `hreflang` (es, en, x-default) en cada página y en el sitemap, `og:locale`, JSON-LD con `inLanguage`, y `llms.txt` / `llms-full.txt` en `/` (es) y `/en/` (en).
-- Los mails del formulario en inglés llegan con `[EN]` en el asunto.
+- **Contenido**: `src/data.js` (`es`) y `src/data.en.js` (`en`) comparten exactamente la misma estructura. Al modificar uno, actualizar el otro.
+- **Textos de interfaz**: cada componente `.astro` define su diccionario local `TEXT = { es: {…}, en: {…} }` resuelto con `t(TEXT, lang)` desde `src/i18n.js`.
+- **Conmutación de idioma**: `pathIn(path, lang)` en `src/seo.js` enlaza cada ruta a su equivalente exacto en el otro idioma.
 
-## SEO e indexación
+---
 
-- Cada ruta se entrega como **HTML completo** (los crawlers de IA no ejecutan JavaScript).
-- Una página propia por caso de éxito: `/casos/provincia-de-san-luis`, `/casos/mia-world`, `/casos/alohar`, `/casos/centro-de-estudios-digestivos`, `/casos/acf-fiorentina`, `/casos/fabiani-gioiellerie`, `/casos/gazeta-celesi`.
-- `<title>`, meta description, canonical, Open Graph y Twitter Card por página.
-- Datos estructurados JSON-LD (schema.org): Organization (direcciones, contacto, fundadores), WebSite, Service, SoftwareApplication (Enerflux, FidelyFlux), VideoObject, Article y BreadcrumbList en los casos.
-- `sitemap.xml` y `robots.txt` (permite explícitamente GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.).
-- `llms.txt` y `llms-full.txt`: resumen en Markdown para asistentes de IA, generado desde `src/data.js`.
-- Un solo `<h1>` por página, `alt` en todas las imágenes, carga diferida (`loading="lazy"`) debajo del hero.
+## SEO e indexación (Buscadores + IA)
 
-Para agregar un caso: sumarlo en `src/data.js` (`CASES` y `CASE_PAGES`) y en `src/seo.js` (`CASE_SLUGS` y `CASE_TITLES`). El sitemap y llms.txt se regeneran solos.
+- **HTML estático puro**: todas las rutas se precompilan a HTML en `dist/` sin depender de JavaScript para renderizar el contenido.
+- **Rutas dedicadas por caso**: `/casos/provincia-de-san-luis`, `/casos/mia-world`, `/casos/alohar`, `/casos/centro-de-estudios-digestivos`, `/casos/acf-fiorentina`, `/casos/fabiani-gioiellerie`, `/casos/gazeta-celesi` (y sus equivalentes en `/en/cases/...`).
+- **Metadatos completos por página**: `<title>`, `description`, `canonical`, `hreflang` (`es`, `en`, `x-default`), `robots`, Open Graph (`og:locale`, `og:locale:alternate`, `og:image`, etc.) y Twitter Card.
+- **Datos estructurados JSON-LD (`schema.org`)**: `Organization` (oficinas en Mar del Plata y Madrid, contacto, fundadores), `WebSite`, `WebPage`, `ItemList`, `Service`, `SoftwareApplication` (Enerflux y FidelyFlux), `VideoObject`, `Article` y `BreadcrumbList`.
+- **Crawlers de IA**: `robots.txt` habilita explícitamente `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-User`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, entre otros, además de exponer `/llms.txt` y `/llms-full.txt`.
 
-## Formulario de contacto
+### Cómo agregar un nuevo caso de éxito
 
-`POST /api/contact` valida los datos, descarta bots (campo trampa), limita envíos por IP y manda el mail por SMTP desde `hi@capstoneside.com` (servidor de domain.com), con `reply-to` a quien completó el formulario.
+1. Agregar el caso en `CASES` y `CASE_PAGES` dentro de `src/data.js` y `src/data.en.js`.
+2. Registrar su slug y títulos SEO en `CASE_SLUGS` y `CASE_TITLES` dentro de `src/seo.js`.
+3. Ejecutar `npm run build`: Astro generará automáticamente las páginas `/casos/<slug>`, `/en/cases/<slug>`, el `sitemap.xml` y los `llms*.txt`.
 
-Variables de entorno (ver `.env.example`):
+---
+
+## Formulario de contacto (`/api/contact`)
+
+La función serverless [api/contact.js](api/contact.js) recibe `POST /api/contact`, valida campos y longitud, filtra bots mediante campo trampa (*honeypot*), aplica rate limiting por IP (5 envíos cada 10 minutos) y envía el correo por SMTP con `replyTo` al remitente. Los envíos desde `/en` incluyen `[EN]` en el asunto.
+
+Variables de entorno (ver [.env.example](.env.example)):
 
 | Variable | Uso |
 |---|---|
-| `SMTP_PASS` | Contraseña de la casilla que envía. Obligatoria en producción. |
-| `SMTP_USER` | Usuario SMTP (default `hi@capstoneside.com`). |
-| `SMTP_HOST` / `SMTP_PORT` | Servidor y puerto (default `smtp.domain.com`, `465` SSL; con `587` usa STARTTLS). |
-| `CONTACT_TO` | Destinatarios, separados por coma (default `hi@capstoneside.com`). |
-| `CONTACT_FROM` | Remitente (default `Capstone Web <SMTP_USER>`). |
-| `VITE_SITE_URL` | Dominio canónico (default `https://www.capstoneside.com`). |
+| `SMTP_PASS` | Contraseña de la casilla SMTP. Obligatoria en producción. |
+| `SMTP_USER` | Usuario SMTP (por defecto `hi@capstoneside.com`). |
+| `SMTP_HOST` / `SMTP_PORT` | Servidor y puerto SMTP (por defecto `smtp.domain.com` y `465` SSL; con `587` usa STARTTLS). |
+| `CONTACT_TO` | Destinatarios separados por coma (por defecto `hi@capstoneside.com`). |
+| `CONTACT_FROM` | Remitente visible (por defecto `Capstone Web <SMTP_USER>`). |
+| `SITE_URL` | Dominio canónico usado en build (por defecto `https://www.capstoneside.com`). |
 
-## Deploy (Vercel)
+---
 
-Importar el repo: `vercel.json` ya define el build (`npm run build`), la salida (`dist`), URLs limpias y cabeceras de caché. Cargar las variables de entorno (al menos `SMTP_PASS`).
+## Deploy en Vercel
 
-Después del primer deploy: dar de alta el sitio en Google Search Console y Bing Webmaster Tools y enviar `https://<dominio>/sitemap.xml`.
+1. Importar el repositorio en Vercel (`vercel.json` configura `framework: "astro"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, `cleanUrls: true` y cabeceras de seguridad/caché).
+2. Configurar las variables de entorno en **Vercel → Settings → Environment Variables** (al menos `SMTP_PASS`).
+3. Tras el primer deploy, registrar `https://<dominio>/sitemap.xml` en Google Search Console y Bing Webmaster Tools.
